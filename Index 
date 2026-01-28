@@ -1,0 +1,1298 @@
+<!doctype html>
+<html lang="id">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Destinasi wisata terbaik di Subang, Jawa Barat. Temukan keindahan alam, budaya, dan kuliner khas Subang.">
+  <meta name="keywords" content="wisata subang, destinasi subang, pariwisata jawa barat, wisata alam subang">
+  <title>Wisata Subang - Destinasi Terbaik Jawa Barat</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="/_sdk/data_sdk.js"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+        body {
+            box-sizing: border-box;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html, body {
+            height: 100%;
+            overflow-x: hidden;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-20px);
+            }
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                opacity: 1;
+            }
+            50% {
+                opacity: 0.5;
+            }
+        }
+
+        .animate-fade-in-up {
+            animation: fadeInUp 0.8s ease-out forwards;
+        }
+
+        .animate-slide-in-right {
+            animation: slideInRight 0.8s ease-out forwards;
+        }
+
+        .animate-float {
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .parallax-bg {
+            background-attachment: fixed;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: cover;
+        }
+
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .dark .glass-effect {
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .gradient-text {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .dark .gradient-text {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .scroll-reveal {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 0.8s ease-out;
+        }
+
+        .scroll-reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .chatbot-bubble {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 1000;
+        }
+
+        .chatbot-window {
+            position: fixed;
+            bottom: 100px;
+            right: 30px;
+            width: 350px;
+            height: 500px;
+            z-index: 999;
+            display: none;
+        }
+
+        .chatbot-window.active {
+            display: block;
+        }
+
+        .sidebar {
+            position: fixed;
+            left: 0;
+            top: 0;
+            height: 100%;
+            width: 280px;
+            transform: translateX(-100%);
+            transition: transform 0.3s ease;
+            z-index: 50;
+        }
+
+        .sidebar.active {
+            transform: translateX(0);
+        }
+
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            display: none;
+            z-index: 40;
+        }
+
+        .overlay.active {
+            display: block;
+        }
+
+        @media (max-width: 768px) {
+            .chatbot-window {
+                width: 90%;
+                right: 5%;
+            }
+        }
+
+        .carousel-container {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .carousel-track {
+            display: flex;
+            transition: transform 0.5s ease-in-out;
+        }
+
+        .carousel-item {
+            min-width: 100%;
+            flex-shrink: 0;
+        }
+
+        .video-popup {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 100;
+        }
+
+        .video-popup.active {
+            display: flex;
+        }
+
+        .counter-number {
+            font-size: 3rem;
+            font-weight: bold;
+            color: inherit;
+        }
+
+        .filter-btn.active {
+            transform: scale(1.05);
+        }
+
+        .destination-card {
+            transition: all 0.3s ease;
+        }
+
+        .destination-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .star-rating {
+            color: #fbbf24;
+        }
+
+        .toast {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: #10b981;
+            color: white;
+            padding: 16px 24px;
+            border-radius: 8px;
+            display: none;
+            z-index: 1001;
+            animation: slideInRight 0.3s ease;
+        }
+
+        .toast.active {
+            display: block;
+        }
+
+        .toast.error {
+            background: #ef4444;
+        }
+    </style>
+  <style>@view-transition { navigation: auto; }</style>
+ </head>
+ <body class="bg-gray-50 dark:bg-gray-900 transition-colors duration-300"><!-- Toast Notification -->
+  <div id="toast" class="toast"></div><!-- Header / Navbar -->
+  <header class="fixed w-full top-0 z-40 bg-white dark:bg-gray-800 shadow-md transition-colors duration-300">
+   <nav class="container mx-auto px-4 py-4">
+    <div class="flex items-center justify-between">
+     <div class="flex items-center space-x-4"><button id="sidebarToggle" class="lg:hidden text-gray-700 dark:text-gray-300"> <i class="fas fa-bars text-2xl"></i> </button>
+      <div class="flex items-center space-x-2"><i class="fas fa-mountain text-3xl text-blue-600 dark:text-blue-400"></i> <span id="siteTitle" class="text-2xl font-bold gradient-text">Wisata Subang</span>
+      </div>
+     </div>
+     <div class="hidden lg:flex items-center space-x-8"><a href="#home" class="nav-link text-gray-700 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 transition">Beranda</a> <a href="#destinations" class="nav-link text-gray-700 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 transition">Destinasi</a> <a href="#gallery" class="nav-link text-gray-700 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 transition">Galeri</a> <a href="#events" class="nav-link text-gray-700 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 transition">Event</a> <a href="#blog" class="nav-link text-gray-700 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 transition">Blog</a> <a href="#contact" class="nav-link text-gray-700 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 transition">Kontak</a>
+     </div>
+     <div class="flex items-center space-x-4"><!-- Language Switcher --> <select id="languageSwitcher" class="bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-300 rounded-lg px-3 py-2 text-sm border-none outline-none"> <option value="id">🇮🇩 ID</option> <option value="en">🇬🇧 EN</option> </select> <!-- Dark Mode Toggle --> <button id="darkModeToggle" class="text-gray-700 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 transition"> <i class="fas fa-moon text-xl"></i> </button> <!-- Search Toggle --> <button id="searchToggle" class="text-gray-700 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 transition"> <i class="fas fa-search text-xl"></i> </button>
+     </div>
+    </div><!-- Search Bar (Hidden by default) -->
+    <div id="searchBar" class="mt-4 hidden">
+     <div class="relative"><input type="text" id="searchInput" placeholder="Cari destinasi wisata..." class="w-full px-4 py-3 pl-12 rounded-lg bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-300 border-none outline-none"> <i class="fas fa-search absolute left-4 top-4 text-gray-400"></i>
+     </div>
+    </div>
+   </nav>
+  </header><!-- Sidebar -->
+  <div class="overlay" id="overlay"></div>
+  <aside class="sidebar bg-white dark:bg-gray-800 shadow-2xl">
+   <div class="p-6 h-full overflow-y-auto">
+    <div class="flex items-center justify-between mb-8">
+     <h3 class="text-xl font-bold text-gray-800 dark:text-white">Menu</h3><button id="closeSidebar" class="text-gray-600 dark:text-gray-400"> <i class="fas fa-times text-2xl"></i> </button>
+    </div>
+    <nav class="space-y-4"><a href="#home" class="sidebar-link block py-3 px-4 rounded-lg text-gray-700 dark:text-gray-300 hover:bg-blue-50 dark:hover:bg-gray-700 transition"> <i class="fas fa-home mr-3"></i> Beranda </a> <a href="#destinations" class="sidebar-link block py-3 px-4 rounded-lg text-gray-700 dark:text-gray-300 hover:bg-blue-50 dark:hover:bg-gray-700 transition"> <i class="fas fa-map-marked-alt mr-3"></i> Destinasi </a> <a href="#gallery" class="sidebar-link block py-3 px-4 rounded-lg text-gray-700 dark:text-gray-300 hover:bg-blue-50 dark:hover:bg-gray-700 transition"> <i class="fas fa-images mr-3"></i> Galeri </a> <a href="#events" class="sidebar-link block py-3 px-4 rounded-lg text-gray-700 dark:text-gray-300 hover:bg-blue-50 dark:hover:bg-gray-700 transition"> <i class="fas fa-calendar-alt mr-3"></i> Event </a> <a href="#blog" class="sidebar-link block py-3 px-4 rounded-lg text-gray-700 dark:text-gray-300 hover:bg-blue-50 dark:hover:bg-gray-700 transition"> <i class="fas fa-newspaper mr-3"></i> Blog </a> <a href="#contact" class="sidebar-link block py-3 px-4 rounded-lg text-gray-700 dark:text-gray-300 hover:bg-blue-50 dark:hover:bg-gray-700 transition"> <i class="fas fa-envelope mr-3"></i> Kontak </a>
+    </nav>
+    <div class="mt-8 pt-8 border-t border-gray-200 dark:border-gray-700">
+     <h4 class="text-sm font-semibold text-gray-600 dark:text-gray-400 mb-4">Ikuti Kami</h4>
+     <div class="flex space-x-4"><a href="#" target="_blank" rel="noopener noreferrer" class="text-gray-600 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-400 transition"> <i class="fab fa-facebook text-2xl"></i> </a> <a href="#" target="_blank" rel="noopener noreferrer" class="text-gray-600 dark:text-gray-400 hover:text-pink-600 dark:hover:text-pink-400 transition"> <i class="fab fa-instagram text-2xl"></i> </a> <a href="#" target="_blank" rel="noopener noreferrer" class="text-gray-600 dark:text-gray-400 hover:text-blue-400 dark:hover:text-blue-300 transition"> <i class="fab fa-twitter text-2xl"></i> </a> <a href="#" target="_blank" rel="noopener noreferrer" class="text-gray-600 dark:text-gray-400 hover:text-red-600 dark:hover:text-red-400 transition"> <i class="fab fa-youtube text-2xl"></i> </a>
+     </div>
+    </div>
+   </div>
+  </aside><!-- Hero Section -->
+  <section id="home" class="relative min-h-screen flex items-center justify-center overflow-hidden" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+   <div class="absolute inset-0 overflow-hidden">
+    <svg class="absolute w-full h-full" viewbox="0 0 1440 800" preserveaspectratio="none"><path fill="rgba(255,255,255,0.1)" d="M0,400 Q360,200 720,400 T1440,400 L1440,800 L0,800 Z" class="animate-float"></path> <path fill="rgba(255,255,255,0.05)" d="M0,500 Q360,300 720,500 T1440,500 L1440,800 L0,800 Z" style="animation: float 4s ease-in-out infinite;"></path>
+    </svg>
+   </div>
+   <div class="container mx-auto px-4 relative z-10 text-center text-white pt-20">
+    <div class="animate-fade-in-up">
+     <h1 id="heroTitle" class="text-5xl md:text-7xl font-bold mb-6 leading-tight">Jelajahi Keindahan Subang</h1>
+     <p id="heroSubtitle" class="text-xl md:text-2xl mb-8 opacity-90">Destinasi wisata terbaik di Jawa Barat menanti petualangan Anda</p>
+     <div class="flex flex-wrap justify-center gap-4 mb-12"><a href="#destinations" class="bg-white text-blue-600 px-8 py-4 rounded-full font-semibold hover:bg-gray-100 transition transform hover:scale-105 shadow-lg"> Jelajahi Sekarang </a> <button id="watchVideoBtn" class="bg-transparent border-2 border-white text-white px-8 py-4 rounded-full font-semibold hover:bg-white hover:text-blue-600 transition transform hover:scale-105"> <i class="fas fa-play mr-2"></i> Tonton Video </button>
+     </div>
+    </div><!-- Weather Widget -->
+    <div class="glass-effect rounded-2xl p-6 inline-block animate-slide-in-right">
+     <div class="flex items-center space-x-4"><i class="fas fa-sun text-4xl text-yellow-300"></i>
+      <div class="text-left">
+       <p class="text-sm opacity-80">Cuaca Hari Ini</p>
+       <p class="text-2xl font-bold">28°C</p>
+       <p class="text-sm">Cerah Berawan</p>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce"><a href="#stats" class="text-white"> <i class="fas fa-chevron-down text-3xl"></i> </a>
+   </div>
+  </section><!-- Statistics Counter -->
+  <section id="stats" class="py-20 bg-white dark:bg-gray-800 transition-colors duration-300">
+   <div class="container mx-auto px-4">
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-8 text-center">
+     <div class="scroll-reveal p-6"><i class="fas fa-map-marker-alt text-5xl text-blue-600 dark:text-blue-400 mb-4"></i>
+      <div class="counter-number text-gray-800 dark:text-white" data-target="25">
+       0
+      </div>
+      <p class="text-gray-600 dark:text-gray-400 mt-2">Destinasi Wisata</p>
+     </div>
+     <div class="scroll-reveal p-6"><i class="fas fa-users text-5xl text-green-600 dark:text-green-400 mb-4"></i>
+      <div class="counter-number text-gray-800 dark:text-white" data-target="50000">
+       0
+      </div>
+      <p class="text-gray-600 dark:text-gray-400 mt-2">Pengunjung/Tahun</p>
+     </div>
+     <div class="scroll-reveal p-6"><i class="fas fa-star text-5xl text-yellow-500 mb-4"></i>
+      <div class="counter-number text-gray-800 dark:text-white" data-target="4.8">
+       0
+      </div>
+      <p class="text-gray-600 dark:text-gray-400 mt-2">Rating Rata-rata</p>
+     </div>
+     <div class="scroll-reveal p-6"><i class="fas fa-calendar-check text-5xl text-purple-600 dark:text-purple-400 mb-4"></i>
+      <div class="counter-number text-gray-800 dark:text-white" data-target="15">
+       0
+      </div>
+      <p class="text-gray-600 dark:text-gray-400 mt-2">Event Tahunan</p>
+     </div>
+    </div>
+   </div>
+  </section><!-- Destinations Section -->
+  <section id="destinations" class="py-20 bg-gray-50 dark:bg-gray-900 transition-colors duration-300">
+   <div class="container mx-auto px-4">
+    <div class="text-center mb-12 scroll-reveal">
+     <h2 class="text-4xl md:text-5xl font-bold mb-4 gradient-text">Destinasi Populer</h2>
+     <p class="text-gray-600 dark:text-gray-400 text-lg">Temukan tempat-tempat menakjubkan di Subang</p>
+    </div><!-- Filter Buttons -->
+    <div class="flex flex-wrap justify-center gap-4 mb-12 scroll-reveal"><button class="filter-btn active bg-blue-600 text-white px-6 py-3 rounded-full hover:bg-blue-700 transition" data-filter="all"> Semua </button> <button class="filter-btn bg-gray-200 dark:bg-gray-700 text-gray-700 dark:text-gray-300 px-6 py-3 rounded-full hover:bg-gray-300 dark:hover:bg-gray-600 transition" data-filter="alam"> Alam </button> <button class="filter-btn bg-gray-200 dark:bg-gray-700 text-gray-700 dark:text-gray-300 px-6 py-3 rounded-full hover:bg-gray-300 dark:hover:bg-gray-600 transition" data-filter="budaya"> Budaya </button> <button class="filter-btn bg-gray-200 dark:bg-gray-700 text-gray-700 dark:text-gray-300 px-6 py-3 rounded-full hover:bg-gray-300 dark:hover:bg-gray-600 transition" data-filter="kuliner"> Kuliner </button> <button class="filter-btn bg-gray-200 dark:bg-gray-700 text-gray-700 dark:text-gray-300 px-6 py-3 rounded-full hover:bg-gray-300 dark:hover:bg-gray-600 transition" data-filter="adventure"> Adventure </button>
+    </div><!-- Destinations Grid -->
+    <div id="destinationsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"></div>
+   </div>
+  </section><!-- Gallery Section -->
+  <section id="gallery" class="py-20 bg-white dark:bg-gray-800 transition-colors duration-300">
+   <div class="container mx-auto px-4">
+    <div class="text-center mb-12 scroll-reveal">
+     <h2 class="text-4xl md:text-5xl font-bold mb-4 gradient-text">Galeri Foto &amp; Video</h2>
+     <p class="text-gray-600 dark:text-gray-400 text-lg">Saksikan keindahan Subang dalam gambar dan video</p>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"><!-- Gallery items will be populated here -->
+     <div class="scroll-reveal relative overflow-hidden rounded-2xl shadow-lg group cursor-pointer h-80">
+      <div class="w-full h-full bg-gradient-to-br from-blue-400 to-purple-500 flex items-center justify-center"><i class="fas fa-mountain text-white text-6xl opacity-50"></i>
+      </div>
+      <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-6">
+       <div class="text-white">
+        <h4 class="text-xl font-bold mb-2">Gunung Tangkuban Perahu</h4>
+        <p class="text-sm">Pemandangan spektakuler dari kawah aktif</p>
+       </div>
+      </div>
+     </div>
+     <div class="scroll-reveal relative overflow-hidden rounded-2xl shadow-lg group cursor-pointer h-80">
+      <div class="w-full h-full bg-gradient-to-br from-green-400 to-blue-500 flex items-center justify-center"><i class="fas fa-water text-white text-6xl opacity-50"></i>
+      </div>
+      <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-6">
+       <div class="text-white">
+        <h4 class="text-xl font-bold mb-2">Air Terjun Cikahuripan</h4>
+        <p class="text-sm">Keindahan air terjun alami yang menyejukkan</p>
+       </div>
+      </div>
+     </div>
+     <div class="scroll-reveal relative overflow-hidden rounded-2xl shadow-lg group cursor-pointer h-80">
+      <div class="w-full h-full bg-gradient-to-br from-yellow-400 to-orange-500 flex items-center justify-center"><i class="fas fa-seedling text-white text-6xl opacity-50"></i>
+      </div>
+      <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-6">
+       <div class="text-white">
+        <h4 class="text-xl font-bold mb-2">Perkebunan Teh Subang</h4>
+        <p class="text-sm">Hamparan kebun teh hijau yang mempesona</p>
+       </div>
+      </div>
+     </div>
+     <div class="scroll-reveal relative overflow-hidden rounded-2xl shadow-lg group cursor-pointer h-80">
+      <div class="w-full h-full bg-gradient-to-br from-pink-400 to-red-500 flex items-center justify-center"><i class="fas fa-umbrella-beach text-white text-6xl opacity-50"></i>
+      </div>
+      <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-6">
+       <div class="text-white">
+        <h4 class="text-xl font-bold mb-2">Pantai Patimban</h4>
+        <p class="text-sm">Pantai indah dengan sunset menawan</p>
+       </div>
+      </div>
+     </div>
+     <div class="scroll-reveal relative overflow-hidden rounded-2xl shadow-lg group cursor-pointer h-80">
+      <div class="w-full h-full bg-gradient-to-br from-indigo-400 to-purple-500 flex items-center justify-center"><i class="fas fa-landmark text-white text-6xl opacity-50"></i>
+      </div>
+      <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-6">
+       <div class="text-white">
+        <h4 class="text-xl font-bold mb-2">Situs Cikarang</h4>
+        <p class="text-sm">Peninggalan sejarah dan budaya Subang</p>
+       </div>
+      </div>
+     </div>
+     <div class="scroll-reveal relative overflow-hidden rounded-2xl shadow-lg group cursor-pointer h-80">
+      <div class="w-full h-full bg-gradient-to-br from-teal-400 to-cyan-500 flex items-center justify-center"><i class="fas fa-tree text-white text-6xl opacity-50"></i>
+      </div>
+      <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-6">
+       <div class="text-white">
+        <h4 class="text-xl font-bold mb-2">Hutan Pinus Subang</h4>
+        <p class="text-sm">Spot foto instagramable di tengah hutan</p>
+       </div>
+      </div>
+     </div>
+    </div>
+    <div class="text-center mt-12"><button class="bg-blue-600 text-white px-8 py-4 rounded-full hover:bg-blue-700 transition transform hover:scale-105 shadow-lg"> <i class="fas fa-images mr-2"></i> Lihat Semua Galeri </button>
+    </div>
+   </div>
+  </section><!-- Events Section -->
+  <section id="events" class="py-20 bg-gray-50 dark:bg-gray-900 transition-colors duration-300">
+   <div class="container mx-auto px-4">
+    <div class="text-center mb-12 scroll-reveal">
+     <h2 class="text-4xl md:text-5xl font-bold mb-4 gradient-text">Event &amp; Kegiatan</h2>
+     <p class="text-gray-600 dark:text-gray-400 text-lg">Jangan lewatkan acara menarik di Subang</p>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+     <div class="scroll-reveal bg-white dark:bg-gray-800 rounded-2xl shadow-lg overflow-hidden hover:shadow-2xl transition">
+      <div class="h-48 bg-gradient-to-br from-orange-400 to-red-500 flex items-center justify-center"><i class="fas fa-calendar-alt text-white text-6xl opacity-50"></i>
+      </div>
+      <div class="p-6">
+       <div class="flex items-center text-sm text-gray-600 dark:text-gray-400 mb-3"><i class="fas fa-clock mr-2"></i> 15-17 Desember 2024
+       </div>
+       <h3 class="text-xl font-bold text-gray-800 dark:text-white mb-3">Festival Kuliner Subang</h3>
+       <p class="text-gray-600 dark:text-gray-400 mb-4">Nikmati berbagai kuliner khas Subang dalam satu tempat</p><button class="text-blue-600 dark:text-blue-400 font-semibold hover:underline"> Selengkapnya <i class="fas fa-arrow-right ml-1"></i> </button>
+      </div>
+     </div>
+     <div class="scroll-reveal bg-white dark:bg-gray-800 rounded-2xl shadow-lg overflow-hidden hover:shadow-2xl transition">
+      <div class="h-48 bg-gradient-to-br from-green-400 to-teal-500 flex items-center justify-center"><i class="fas fa-hiking text-white text-6xl opacity-50"></i>
+      </div>
+      <div class="p-6">
+       <div class="flex items-center text-sm text-gray-600 dark:text-gray-400 mb-3"><i class="fas fa-clock mr-2"></i> 20 Desember 2024
+       </div>
+       <h3 class="text-xl font-bold text-gray-800 dark:text-white mb-3">Pendakian Gunung Bersama</h3>
+       <p class="text-gray-600 dark:text-gray-400 mb-4">Jelajahi keindahan gunung Subang bersama komunitas</p><button class="text-blue-600 dark:text-blue-400 font-semibold hover:underline"> Selengkapnya <i class="fas fa-arrow-right ml-1"></i> </button>
+      </div>
+     </div>
+     <div class="scroll-reveal bg-white dark:bg-gray-800 rounded-2xl shadow-lg overflow-hidden hover:shadow-2xl transition">
+      <div class="h-48 bg-gradient-to-br from-purple-400 to-pink-500 flex items-center justify-center"><i class="fas fa-music text-white text-6xl opacity-50"></i>
+      </div>
+      <div class="p-6">
+       <div class="flex items-center text-sm text-gray-600 dark:text-gray-400 mb-3"><i class="fas fa-clock mr-2"></i> 25 Desember 2024
+       </div>
+       <h3 class="text-xl font-bold text-gray-800 dark:text-white mb-3">Konser Musik Tradisional</h3>
+       <p class="text-gray-600 dark:text-gray-400 mb-4">Pertunjukan musik tradisional Sunda yang memukau</p><button class="text-blue-600 dark:text-blue-400 font-semibold hover:underline"> Selengkapnya <i class="fas fa-arrow-right ml-1"></i> </button>
+      </div>
+     </div>
+    </div>
+   </div>
+  </section><!-- Testimonials Carousel -->
+  <section class="py-20 bg-white dark:bg-gray-800 transition-colors duration-300">
+   <div class="container mx-auto px-4">
+    <div class="text-center mb-12 scroll-reveal">
+     <h2 class="text-4xl md:text-5xl font-bold mb-4 gradient-text">Testimoni Pengunjung</h2>
+     <p class="text-gray-600 dark:text-gray-400 text-lg">Apa kata mereka tentang Subang?</p>
+    </div>
+    <div class="carousel-container relative max-w-4xl mx-auto">
+     <div class="carousel-track" id="testimonialTrack"><!-- Testimonials will be populated here -->
+     </div><button id="prevTestimonial" class="absolute left-0 top-1/2 transform -translate-y-1/2 -translate-x-4 bg-white dark:bg-gray-700 text-gray-800 dark:text-white w-12 h-12 rounded-full shadow-lg hover:shadow-xl transition flex items-center justify-center"> <i class="fas fa-chevron-left"></i> </button> <button id="nextTestimonial" class="absolute right-0 top-1/2 transform -translate-y-1/2 translate-x-4 bg-white dark:bg-gray-700 text-gray-800 dark:text-white w-12 h-12 rounded-full shadow-lg hover:shadow-xl transition flex items-center justify-center"> <i class="fas fa-chevron-right"></i> </button>
+    </div>
+   </div>
+  </section><!-- Blog Section -->
+  <section id="blog" class="py-20 bg-gray-50 dark:bg-gray-900 transition-colors duration-300">
+   <div class="container mx-auto px-4">
+    <div class="text-center mb-12 scroll-reveal">
+     <h2 class="text-4xl md:text-5xl font-bold mb-4 gradient-text">Blog &amp; Artikel</h2>
+     <p class="text-gray-600 dark:text-gray-400 text-lg">Tips dan panduan wisata terbaru</p>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+     <article class="scroll-reveal bg-white dark:bg-gray-800 rounded-2xl shadow-lg overflow-hidden hover:shadow-2xl transition">
+      <div class="h-48 bg-gradient-to-br from-blue-400 to-indigo-500 flex items-center justify-center"><i class="fas fa-newspaper text-white text-6xl opacity-50"></i>
+      </div>
+      <div class="p-6">
+       <div class="flex items-center text-sm text-gray-600 dark:text-gray-400 mb-3"><i class="fas fa-calendar mr-2"></i> 10 Desember 2024
+       </div>
+       <h3 class="text-xl font-bold text-gray-800 dark:text-white mb-3">10 Destinasi Wajib Dikunjungi di Subang</h3>
+       <p class="text-gray-600 dark:text-gray-400 mb-4">Temukan tempat-tempat menakjubkan yang tidak boleh Anda lewatkan saat berkunjung ke Subang...</p><a href="#" class="text-blue-600 dark:text-blue-400 font-semibold hover:underline"> Baca Selengkapnya <i class="fas fa-arrow-right ml-1"></i> </a>
+      </div>
+     </article>
+     <article class="scroll-reveal bg-white dark:bg-gray-800 rounded-2xl shadow-lg overflow-hidden hover:shadow-2xl transition">
+      <div class="h-48 bg-gradient-to-br from-green-400 to-emerald-500 flex items-center justify-center"><i class="fas fa-utensils text-white text-6xl opacity-50"></i>
+      </div>
+      <div class="p-6">
+       <div class="flex items-center text-sm text-gray-600 dark:text-gray-400 mb-3"><i class="fas fa-calendar mr-2"></i> 8 Desember 2024
+       </div>
+       <h3 class="text-xl font-bold text-gray-800 dark:text-white mb-3">Kuliner Khas Subang yang Harus Dicoba</h3>
+       <p class="text-gray-600 dark:text-gray-400 mb-4">Jelajahi cita rasa autentik Subang dari berbagai kuliner tradisional yang lezat...</p><a href="#" class="text-blue-600 dark:text-blue-400 font-semibold hover:underline"> Baca Selengkapnya <i class="fas fa-arrow-right ml-1"></i> </a>
+      </div>
+     </article>
+     <article class="scroll-reveal bg-white dark:bg-gray-800 rounded-2xl shadow-lg overflow-hidden hover:shadow-2xl transition">
+      <div class="h-48 bg-gradient-to-br from-orange-400 to-red-500 flex items-center justify-center"><i class="fas fa-camera text-white text-6xl opacity-50"></i>
+      </div>
+      <div class="p-6">
+       <div class="flex items-center text-sm text-gray-600 dark:text-gray-400 mb-3"><i class="fas fa-calendar mr-2"></i> 5 Desember 2024
+       </div>
+       <h3 class="text-xl font-bold text-gray-800 dark:text-white mb-3">Tips Fotografi di Destinasi Wisata</h3>
+       <p class="text-gray-600 dark:text-gray-400 mb-4">Dapatkan foto Instagram-worthy dari setiap sudut Subang dengan tips dari fotografer profesional...</p><a href="#" class="text-blue-600 dark:text-blue-400 font-semibold hover:underline"> Baca Selengkapnya <i class="fas fa-arrow-right ml-1"></i> </a>
+      </div>
+     </article>
+    </div>
+   </div>
+  </section><!-- Booking/Reservation Section -->
+  <section class="py-20 bg-white dark:bg-gray-800 transition-colors duration-300">
+   <div class="container mx-auto px-4">
+    <div class="max-w-3xl mx-auto">
+     <div class="text-center mb-12 scroll-reveal">
+      <h2 class="text-4xl md:text-5xl font-bold mb-4 gradient-text">Reservasi Kunjungan</h2>
+      <p class="text-gray-600 dark:text-gray-400 text-lg">Rencanakan kunjungan Anda dengan mudah</p>
+     </div>
+     <form id="bookingForm" class="scroll-reveal bg-gray-50 dark:bg-gray-700 rounded-2xl p-8 shadow-lg">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+       <div><label for="bookingName" class="block text-gray-700 dark:text-gray-300 font-semibold mb-2">Nama Lengkap</label> <input type="text" id="bookingName" class="w-full px-4 py-3 rounded-lg bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-300 border border-gray-300 dark:border-gray-600 focus:border-blue-500 focus:ring-2 focus:ring-blue-500 outline-none transition" placeholder="Masukkan nama Anda" required>
+       </div>
+       <div><label for="bookingEmail" class="block text-gray-700 dark:text-gray-300 font-semibold mb-2">Email</label> <input type="email" id="bookingEmail" class="w-full px-4 py-3 rounded-lg bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-300 border border-gray-300 dark:border-gray-600 focus:border-blue-500 focus:ring-2 focus:ring-blue-500 outline-none transition" placeholder="email@example.com" required>
+       </div>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+       <div><label for="bookingPhone" class="block text-gray-700 dark:text-gray-300 font-semibold mb-2">Nomor Telepon</label> <input type="tel" id="bookingPhone" class="w-full px-4 py-3 rounded-lg bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-300 border border-gray-300 dark:border-gray-600 focus:border-blue-500 focus:ring-2 focus:ring-blue-500 outline-none transition" placeholder="+62 812-3456-7890" required>
+       </div>
+       <div><label for="bookingDestination" class="block text-gray-700 dark:text-gray-300 font-semibold mb-2">Destinasi</label> <select id="bookingDestination" class="w-full px-4 py-3 rounded-lg bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-300 border border-gray-300 dark:border-gray-600 focus:border-blue-500 focus:ring-2 focus:ring-blue-500 outline-none transition" required> <option value="">Pilih Destinasi</option> <option value="tangkuban_perahu">Gunung Tangkuban Perahu</option> <option value="cikahuripan">Air Terjun Cikahuripan</option> <option value="perkebunan_teh">Perkebunan Teh</option> <option value="pantai_patimban">Pantai Patimban</option> </select>
+       </div>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+       <div><label for="bookingDate" class="block text-gray-700 dark:text-gray-300 font-semibold mb-2">Tanggal Kunjungan</label> <input type="date" id="bookingDate" class="w-full px-4 py-3 rounded-lg bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-300 border border-gray-300 dark:border-gray-600 focus:border-blue-500 focus:ring-2 focus:ring-blue-500 outline-none transition" required>
+       </div>
+       <div><label for="bookingVisitors" class="block text-gray-700 dark:text-gray-300 font-semibold mb-2">Jumlah Pengunjung</label> <input type="number" id="bookingVisitors" min="1" class="w-full px-4 py-3 rounded-lg bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-300 border border-gray-300 dark:border-gray-600 focus:border-blue-500 focus:ring-2 focus:ring-blue-500 outline-none transition" placeholder="1" required>
+       </div>
+      </div>
+      <div class="mb-6"><label for="bookingMessage" class="block text-gray-700 dark:text-gray-300 font-semibold mb-2">Catatan Tambahan</label> <textarea id="bookingMessage" rows="4" class="w-full px-4 py-3 rounded-lg bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-300 border border-gray-300 dark:border-gray-600 focus:border-blue-500 focus:ring-2 focus:ring-blue-500 outline-none transition" placeholder="Tambahkan catatan khusus jika ada..."></textarea>
+      </div><button type="submit" id="bookingSubmitBtn" class="w-full bg-blue-600 text-white py-4 rounded-lg font-semibold hover:bg-blue-700 transition transform hover:scale-105 shadow-lg"> <i class="fas fa-check-circle mr-2"></i> Kirim Reservasi </button>
+     </form>
+    </div>
+   </div>
+  </section><!-- Map Section -->
+  <section class="py-20 bg-gray-50 dark:bg-gray-900 transition-colors duration-300">
+   <div class="container mx-auto px-4">
+    <div class="text-center mb-12 scroll-reveal">
+     <h2 class="text-4xl md:text-5xl font-bold mb-4 gradient-text">Lokasi Kami</h2>
+     <p class="text-gray-600 dark:text-gray-400 text-lg">Temukan kami di peta</p>
+    </div>
+    <div class="scroll-reveal bg-white dark:bg-gray-800 rounded-2xl shadow-lg overflow-hidden">
+     <div class="h-96 bg-gradient-to-br from-blue-200 to-purple-300 dark:from-blue-900 dark:to-purple-900 flex items-center justify-center">
+      <div class="text-center"><i class="fas fa-map-marked-alt text-6xl text-gray-600 dark:text-gray-400 mb-4"></i>
+       <p class="text-gray-700 dark:text-gray-300 text-lg">Peta Interaktif Subang</p>
+       <p class="text-gray-600 dark:text-gray-400 text-sm mt-2">Jl. Raya Subang No. 123, Subang, Jawa Barat</p>
+      </div>
+     </div>
+    </div>
+   </div>
+  </section><!-- Contact Section -->
+  <section id="contact" class="py-20 bg-white dark:bg-gray-800 transition-colors duration-300">
+   <div class="container mx-auto px-4">
+    <div class="text-center mb-12 scroll-reveal">
+     <h2 class="text-4xl md:text-5xl font-bold mb-4 gradient-text">Hubungi Kami</h2>
+     <p class="text-gray-600 dark:text-gray-400 text-lg">Ada pertanyaan? Kami siap membantu!</p>
+    </div>
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+     <div class="scroll-reveal">
+      <form id="contactForm" class="bg-gray-50 dark:bg-gray-700 rounded-2xl p-8 shadow-lg">
+       <div class="mb-6"><label for="contactName" class="block text-gray-700 dark:text-gray-300 font-semibold mb-2">Nama</label> <input type="text" id="contactName" class="w-full px-4 py-3 rounded-lg bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-300 border border-gray-300 dark:border-gray-600 focus:border-blue-500 focus:ring-2 focus:ring-blue-500 outline-none transition" placeholder="Nama Anda" required>
+       </div>
+       <div class="mb-6"><label for="contactEmail" class="block text-gray-700 dark:text-gray-300 font-semibold mb-2">Email</label> <input type="email" id="contactEmail" class="w-full px-4 py-3 rounded-lg bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-300 border border-gray-300 dark:border-gray-600 focus:border-blue-500 focus:ring-2 focus:ring-blue-500 outline-none transition" placeholder="email@example.com" required>
+       </div>
+       <div class="mb-6"><label for="contactPhone" class="block text-gray-700 dark:text-gray-300 font-semibold mb-2">Telepon</label> <input type="tel" id="contactPhone" class="w-full px-4 py-3 rounded-lg bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-300 border border-gray-300 dark:border-gray-600 focus:border-blue-500 focus:ring-2 focus:ring-blue-500 outline-none transition" placeholder="+62 812-3456-7890">
+       </div>
+       <div class="mb-6"><label for="contactMessage" class="block text-gray-700 dark:text-gray-300 font-semibold mb-2">Pesan</label> <textarea id="contactMessage" rows="5" class="w-full px-4 py-3 rounded-lg bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-300 border border-gray-300 dark:border-gray-600 focus:border-blue-500 focus:ring-2 focus:ring-blue-500 outline-none transition" placeholder="Tulis pesan Anda..." required></textarea>
+       </div><button type="submit" id="contactSubmitBtn" class="w-full bg-blue-600 text-white py-4 rounded-lg font-semibold hover:bg-blue-700 transition transform hover:scale-105 shadow-lg"> <i class="fas fa-paper-plane mr-2"></i> Kirim Pesan </button>
+      </form>
+     </div>
+     <div class="scroll-reveal space-y-8">
+      <div class="flex items-start space-x-4">
+       <div class="bg-blue-100 dark:bg-blue-900 w-14 h-14 rounded-full flex items-center justify-center flex-shrink-0"><i class="fas fa-envelope text-blue-600 dark:text-blue-400 text-xl"></i>
+       </div>
+       <div>
+        <h3 class="text-xl font-bold text-gray-800 dark:text-white mb-2">Email</h3>
+        <p id="contactEmailDisplay" class="text-gray-600 dark:text-gray-400">info@wisatasubang.com</p>
+       </div>
+      </div>
+      <div class="flex items-start space-x-4">
+       <div class="bg-green-100 dark:bg-green-900 w-14 h-14 rounded-full flex items-center justify-center flex-shrink-0"><i class="fas fa-phone text-green-600 dark:text-green-400 text-xl"></i>
+       </div>
+       <div>
+        <h3 class="text-xl font-bold text-gray-800 dark:text-white mb-2">Telepon</h3>
+        <p id="contactPhoneDisplay" class="text-gray-600 dark:text-gray-400">+62 812-3456-7890</p>
+       </div>
+      </div>
+      <div class="flex items-start space-x-4">
+       <div class="bg-purple-100 dark:bg-purple-900 w-14 h-14 rounded-full flex items-center justify-center flex-shrink-0"><i class="fas fa-map-marker-alt text-purple-600 dark:text-purple-400 text-xl"></i>
+       </div>
+       <div>
+        <h3 class="text-xl font-bold text-gray-800 dark:text-white mb-2">Alamat</h3>
+        <p class="text-gray-600 dark:text-gray-400">Jl. Raya Subang No. 123<br>
+         Subang, Jawa Barat 41211</p>
+       </div>
+      </div>
+      <div class="flex items-start space-x-4">
+       <div class="bg-orange-100 dark:bg-orange-900 w-14 h-14 rounded-full flex items-center justify-center flex-shrink-0"><i class="fas fa-clock text-orange-600 dark:text-orange-400 text-xl"></i>
+       </div>
+       <div>
+        <h3 class="text-xl font-bold text-gray-800 dark:text-white mb-2">Jam Operasional</h3>
+        <p class="text-gray-600 dark:text-gray-400">Senin - Jumat: 08.00 - 17.00<br>
+         Sabtu - Minggu: 08.00 - 20.00</p>
+       </div>
+      </div>
+      <div class="pt-8">
+       <h3 class="text-xl font-bold text-gray-800 dark:text-white mb-4">Ikuti Kami</h3>
+       <div class="flex space-x-4"><a href="#" target="_blank" rel="noopener noreferrer" class="bg-blue-600 hover:bg-blue-700 text-white w-12 h-12 rounded-full flex items-center justify-center transition transform hover:scale-110"> <i class="fab fa-facebook-f"></i> </a> <a href="#" target="_blank" rel="noopener noreferrer" class="bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 text-white w-12 h-12 rounded-full flex items-center justify-center transition transform hover:scale-110"> <i class="fab fa-instagram"></i> </a> <a href="#" target="_blank" rel="noopener noreferrer" class="bg-blue-400 hover:bg-blue-500 text-white w-12 h-12 rounded-full flex items-center justify-center transition transform hover:scale-110"> <i class="fab fa-twitter"></i> </a> <a href="#" target="_blank" rel="noopener noreferrer" class="bg-red-600 hover:bg-red-700 text-white w-12 h-12 rounded-full flex items-center justify-center transition transform hover:scale-110"> <i class="fab fa-youtube"></i> </a>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </section><!-- Rating & Feedback Section -->
+  <section class="py-20 bg-gray-50 dark:bg-gray-900 transition-colors duration-300">
+   <div class="container mx-auto px-4">
+    <div class="max-w-3xl mx-auto">
+     <div class="text-center mb-12 scroll-reveal">
+      <h2 class="text-4xl md:text-5xl font-bold mb-4 gradient-text">Berikan Penilaian Anda</h2>
+      <p class="text-gray-600 dark:text-gray-400 text-lg">Bantu kami meningkatkan layanan dengan feedback Anda</p>
+     </div>
+     <form id="ratingForm" class="scroll-reveal bg-white dark:bg-gray-800 rounded-2xl p-8 shadow-lg">
+      <div class="mb-8"><label class="block text-gray-700 dark:text-gray-300 font-semibold mb-4 text-center">Rating Pengalaman Anda</label>
+       <div class="flex justify-center space-x-2" id="starRating"><button type="button" class="star-btn text-4xl text-gray-300 hover:text-yellow-400 transition" data-rating="1"> <i class="fas fa-star"></i> </button> <button type="button" class="star-btn text-4xl text-gray-300 hover:text-yellow-400 transition" data-rating="2"> <i class="fas fa-star"></i> </button> <button type="button" class="star-btn text-4xl text-gray-300 hover:text-yellow-400 transition" data-rating="3"> <i class="fas fa-star"></i> </button> <button type="button" class="star-btn text-4xl text-gray-300 hover:text-yellow-400 transition" data-rating="4"> <i class="fas fa-star"></i> </button> <button type="button" class="star-btn text-4xl text-gray-300 hover:text-yellow-400 transition" data-rating="5"> <i class="fas fa-star"></i> </button>
+       </div><input type="hidden" id="ratingValue" required>
+      </div>
+      <div class="mb-6"><label for="ratingName" class="block text-gray-700 dark:text-gray-300 font-semibold mb-2">Nama</label> <input type="text" id="ratingName" class="w-full px-4 py-3 rounded-lg bg-gray-50 dark:bg-gray-700 text-gray-700 dark:text-gray-300 border border-gray-300 dark:border-gray-600 focus:border-blue-500 focus:ring-2 focus:ring-blue-500 outline-none transition" placeholder="Nama Anda" required>
+      </div>
+      <div class="mb-6"><label for="ratingEmail" class="block text-gray-700 dark:text-gray-300 font-semibold mb-2">Email</label> <input type="email" id="ratingEmail" class="w-full px-4 py-3 rounded-lg bg-gray-50 dark:bg-gray-700 text-gray-700 dark:text-gray-300 border border-gray-300 dark:border-gray-600 focus:border-blue-500 focus:ring-2 focus:ring-blue-500 outline-none transition" placeholder="email@example.com" required>
+      </div>
+      <div class="mb-6"><label for="ratingDestination" class="block text-gray-700 dark:text-gray-300 font-semibold mb-2">Destinasi yang Dikunjungi</label> <select id="ratingDestination" class="w-full px-4 py-3 rounded-lg bg-gray-50 dark:bg-gray-700 text-gray-700 dark:text-gray-300 border border-gray-300 dark:border-gray-600 focus:border-blue-500 focus:ring-2 focus:ring-blue-500 outline-none transition" required> <option value="">Pilih Destinasi</option> <option value="tangkuban_perahu">Gunung Tangkuban Perahu</option> <option value="cikahuripan">Air Terjun Cikahuripan</option> <option value="perkebunan_teh">Perkebunan Teh</option> <option value="pantai_patimban">Pantai Patimban</option> </select>
+      </div>
+      <div class="mb-6"><label for="ratingMessage" class="block text-gray-700 dark:text-gray-300 font-semibold mb-2">Ulasan Anda</label> <textarea id="ratingMessage" rows="4" class="w-full px-4 py-3 rounded-lg bg-gray-50 dark:bg-gray-700 text-gray-700 dark:text-gray-300 border border-gray-300 dark:border-gray-600 focus:border-blue-500 focus:ring-2 focus:ring-blue-500 outline-none transition" placeholder="Ceritakan pengalaman Anda..." required></textarea>
+      </div><button type="submit" id="ratingSubmitBtn" class="w-full bg-blue-600 text-white py-4 rounded-lg font-semibold hover:bg-blue-700 transition transform hover:scale-105 shadow-lg"> <i class="fas fa-star mr-2"></i> Kirim Penilaian </button>
+     </form>
+    </div>
+   </div>
+  </section><!-- Footer -->
+  <footer class="bg-gray-900 text-white py-12">
+   <div class="container mx-auto px-4">
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
+     <div>
+      <div class="flex items-center space-x-2 mb-4"><i class="fas fa-mountain text-3xl text-blue-400"></i> <span class="text-2xl font-bold">Wisata Subang</span>
+      </div>
+      <p class="text-gray-400 mb-4">Jelajahi keindahan dan kekayaan wisata Subang bersama kami.</p>
+      <div class="flex space-x-3"><a href="#" target="_blank" rel="noopener noreferrer" class="text-gray-400 hover:text-blue-400 transition"> <i class="fab fa-facebook text-xl"></i> </a> <a href="#" target="_blank" rel="noopener noreferrer" class="text-gray-400 hover:text-pink-400 transition"> <i class="fab fa-instagram text-xl"></i> </a> <a href="#" target="_blank" rel="noopener noreferrer" class="text-gray-400 hover:text-blue-300 transition"> <i class="fab fa-twitter text-xl"></i> </a> <a href="#" target="_blank" rel="noopener noreferrer" class="text-gray-400 hover:text-red-400 transition"> <i class="fab fa-youtube text-xl"></i> </a>
+      </div>
+     </div>
+     <div>
+      <h3 class="text-lg font-bold mb-4">Destinasi Populer</h3>
+      <ul class="space-y-2">
+       <li><a href="#" class="text-gray-400 hover:text-white transition">Gunung Tangkuban Perahu</a></li>
+       <li><a href="#" class="text-gray-400 hover:text-white transition">Air Terjun Cikahuripan</a></li>
+       <li><a href="#" class="text-gray-400 hover:text-white transition">Perkebunan Teh</a></li>
+       <li><a href="#" class="text-gray-400 hover:text-white transition">Pantai Patimban</a></li>
+      </ul>
+     </div>
+     <div>
+      <h3 class="text-lg font-bold mb-4">Tautan Cepat</h3>
+      <ul class="space-y-2">
+       <li><a href="#home" class="text-gray-400 hover:text-white transition">Beranda</a></li>
+       <li><a href="#destinations" class="text-gray-400 hover:text-white transition">Destinasi</a></li>
+       <li><a href="#events" class="text-gray-400 hover:text-white transition">Event</a></li>
+       <li><a href="#blog" class="text-gray-400 hover:text-white transition">Blog</a></li>
+       <li><a href="#contact" class="text-gray-400 hover:text-white transition">Kontak</a></li>
+      </ul>
+     </div>
+     <div>
+      <h3 class="text-lg font-bold mb-4">Newsletter</h3>
+      <p class="text-gray-400 mb-4">Dapatkan info terbaru tentang wisata Subang</p>
+      <form class="flex"><input type="email" placeholder="Email Anda" class="flex-1 px-4 py-2 rounded-l-lg bg-gray-800 text-white border-none outline-none"> <button type="submit" class="bg-blue-600 hover:bg-blue-700 px-4 py-2 rounded-r-lg transition"> <i class="fas fa-paper-plane"></i> </button>
+      </form>
+     </div>
+    </div>
+    <div class="border-t border-gray-800 pt-8 text-center">
+     <p id="footerText" class="text-gray-400">© 2024 Wisata Subang. All rights reserved.</p>
+    </div>
+   </div>
+  </footer><!-- Chatbot -->
+  <div class="chatbot-bubble"><button id="chatbotToggle" class="bg-blue-600 hover:bg-blue-700 text-white w-16 h-16 rounded-full shadow-2xl flex items-center justify-center transition transform hover:scale-110"> <i class="fas fa-comment-dots text-2xl"></i> </button>
+  </div>
+  <div class="chatbot-window bg-white dark:bg-gray-800 rounded-2xl shadow-2xl overflow-hidden" id="chatbotWindow">
+   <div class="bg-gradient-to-r from-blue-600 to-purple-600 p-4 flex items-center justify-between">
+    <div class="flex items-center space-x-3"><i class="fas fa-robot text-white text-2xl"></i>
+     <div>
+      <h3 class="text-white font-bold">Asisten Wisata</h3>
+      <p class="text-blue-100 text-xs">Online</p>
+     </div>
+    </div><button id="closeChatbot" class="text-white hover:text-gray-200 transition"> <i class="fas fa-times text-xl"></i> </button>
+   </div>
+   <div id="chatMessages" class="h-80 overflow-y-auto p-4 bg-gray-50 dark:bg-gray-900">
+    <div class="mb-4">
+     <div class="bg-white dark:bg-gray-800 rounded-lg p-3 inline-block shadow">
+      <p class="text-gray-700 dark:text-gray-300 text-sm">Halo! Saya asisten virtual Wisata Subang. Ada yang bisa saya bantu? 😊</p>
+     </div>
+    </div>
+   </div>
+   <div class="p-4 bg-white dark:bg-gray-800 border-t border-gray-200 dark:border-gray-700">
+    <div class="flex space-x-2"><input type="text" id="chatInput" placeholder="Ketik pesan..." class="flex-1 px-4 py-2 rounded-lg bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-300 border-none outline-none"> <button id="sendChat" class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg transition"> <i class="fas fa-paper-plane"></i> </button>
+    </div>
+    <div class="flex flex-wrap gap-2 mt-3"><button class="quick-reply text-xs bg-gray-200 dark:bg-gray-700 text-gray-700 dark:text-gray-300 px-3 py-1 rounded-full hover:bg-gray-300 dark:hover:bg-gray-600 transition"> Info Destinasi </button> <button class="quick-reply text-xs bg-gray-200 dark:bg-gray-700 text-gray-700 dark:text-gray-300 px-3 py-1 rounded-full hover:bg-gray-300 dark:hover:bg-gray-600 transition"> Harga Tiket </button> <button class="quick-reply text-xs bg-gray-200 dark:bg-gray-700 text-gray-700 dark:text-gray-300 px-3 py-1 rounded-full hover:bg-gray-300 dark:hover:bg-gray-600 transition"> Cara ke Subang </button>
+    </div>
+   </div>
+  </div><!-- Video Popup -->
+  <div class="video-popup" id="videoPopup">
+   <div class="relative w-full max-w-4xl"><button id="closeVideo" class="absolute -top-12 right-0 text-white text-4xl hover:text-gray-300 transition"> <i class="fas fa-times"></i> </button>
+    <div class="bg-black rounded-lg overflow-hidden aspect-video flex items-center justify-center">
+     <div class="text-center text-white"><i class="fas fa-play-circle text-6xl mb-4 opacity-50"></i>
+      <p class="text-xl">Video Promosi Wisata Subang</p>
+      <p class="text-sm text-gray-400 mt-2">Video akan diputar di sini</p>
+     </div>
+    </div>
+   </div>
+  </div>
+  <script>
+        const defaultConfig = {
+            site_title: "Wisata Subang",
+            hero_title: "Jelajahi Keindahan Subang",
+            hero_subtitle: "Destinasi wisata terbaik di Jawa Barat menanti petualangan Anda",
+            contact_email: "info@wisatasubang.com",
+            contact_phone: "+62 812-3456-7890",
+            footer_text: "© 2024 Wisata Subang. All rights reserved."
+        };
+
+        let currentTestimonialIndex = 0;
+        let selectedRating = 0;
+        let allDestinations = [];
+        let currentFilter = 'all';
+        let currentLanguage = 'id';
+        let recordCount = 0;
+
+        const translations = {
+            id: {
+                home: "Beranda",
+                destinations: "Destinasi",
+                gallery: "Galeri",
+                events: "Event",
+                blog: "Blog",
+                contact: "Kontak",
+                exploreNow: "Jelajahi Sekarang",
+                watchVideo: "Tonton Video",
+                weatherToday: "Cuaca Hari Ini",
+                popularDestinations: "Destinasi Populer",
+                all: "Semua"
+            },
+            en: {
+                home: "Home",
+                destinations: "Destinations",
+                gallery: "Gallery",
+                events: "Events",
+                blog: "Blog",
+                contact: "Contact",
+                exploreNow: "Explore Now",
+                watchVideo: "Watch Video",
+                weatherToday: "Weather Today",
+                popularDestinations: "Popular Destinations",
+                all: "All"
+            }
+        };
+
+        const sampleDestinations = [
+            { id: 1, name: "Gunung Tangkuban Perahu", category: "alam", rating: 4.8, image: "mountain" },
+            { id: 2, name: "Air Terjun Cikahuripan", category: "alam", rating: 4.7, image: "waterfall" },
+            { id: 3, name: "Perkebunan Teh Subang", category: "alam", rating: 4.6, image: "tea" },
+            { id: 4, name: "Pantai Patimban", category: "alam", rating: 4.5, image: "beach" },
+            { id: 5, name: "Situs Budaya Cikarang", category: "budaya", rating: 4.4, image: "culture" },
+            { id: 6, name: "Rumah Makan Sunda", category: "kuliner", rating: 4.9, image: "food" }
+        ];
+
+        const sampleTestimonials = [
+            { name: "Budi Santoso", rating: 5, message: "Pengalaman luar biasa! Pemandangannya sangat indah dan fasilitasnya lengkap.", destination: "Gunung Tangkuban Perahu" },
+            { name: "Siti Nurhaliza", rating: 5, message: "Tempat yang sempurna untuk liburan keluarga. Anak-anak sangat senang!", destination: "Perkebunan Teh" },
+            { name: "Ahmad Rizki", rating: 4, message: "Suasana yang tenang dan menyejukkan. Sangat direkomendasikan untuk yang ingin rileksasi.", destination: "Air Terjun Cikahuripan" }
+        ];
+
+        async function onConfigChange(config) {
+            document.getElementById('siteTitle').textContent = config.site_title || defaultConfig.site_title;
+            document.getElementById('heroTitle').textContent = config.hero_title || defaultConfig.hero_title;
+            document.getElementById('heroSubtitle').textContent = config.hero_subtitle || defaultConfig.hero_subtitle;
+            document.getElementById('contactEmailDisplay').textContent = config.contact_email || defaultConfig.contact_email;
+            document.getElementById('contactPhoneDisplay').textContent = config.contact_phone || defaultConfig.contact_phone;
+            document.getElementById('footerText').textContent = config.footer_text || defaultConfig.footer_text;
+        }
+
+        function mapToEditPanelValues(config) {
+            return new Map([
+                ["site_title", config.site_title || defaultConfig.site_title],
+                ["hero_title", config.hero_title || defaultConfig.hero_title],
+                ["hero_subtitle", config.hero_subtitle || defaultConfig.hero_subtitle],
+                ["contact_email", config.contact_email || defaultConfig.contact_email],
+                ["contact_phone", config.contact_phone || defaultConfig.contact_phone],
+                ["footer_text", config.footer_text || defaultConfig.footer_text]
+            ]);
+        }
+
+        function mapToCapabilities(config) {
+            return {
+                recolorables: [],
+                borderables: [],
+                fontEditable: undefined,
+                fontSizeable: undefined
+            };
+        }
+
+        if (window.elementSdk) {
+            window.elementSdk.init({
+                defaultConfig,
+                onConfigChange,
+                mapToCapabilities,
+                mapToEditPanelValues
+            });
+        }
+
+        const dataHandler = {
+            onDataChanged(data) {
+                recordCount = data.length;
+                renderDestinations();
+                renderTestimonials();
+            }
+        };
+
+        async function initDataSdk() {
+            if (window.dataSdk) {
+                const result = await window.dataSdk.init(dataHandler);
+                if (!result.isOk) {
+                    console.error("Failed to initialize Data SDK");
+                }
+            }
+        }
+
+        initDataSdk();
+
+        function showToast(message, isError = false) {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.classList.add('active');
+            if (isError) {
+                toast.classList.add('error');
+            } else {
+                toast.classList.remove('error');
+            }
+            
+            setTimeout(() => {
+                toast.classList.remove('active');
+            }, 3000);
+        }
+
+        function renderDestinations() {
+            const grid = document.getElementById('destinationsGrid');
+            const filteredDestinations = currentFilter === 'all' 
+                ? sampleDestinations 
+                : sampleDestinations.filter(d => d.category === currentFilter);
+
+            grid.innerHTML = filteredDestinations.map(dest => {
+                const iconMap = {
+                    mountain: 'fa-mountain',
+                    waterfall: 'fa-water',
+                    tea: 'fa-seedling',
+                    beach: 'fa-umbrella-beach',
+                    culture: 'fa-landmark',
+                    food: 'fa-utensils'
+                };
+                const colorMap = {
+                    mountain: 'from-blue-400 to-purple-500',
+                    waterfall: 'from-green-400 to-blue-500',
+                    tea: 'from-yellow-400 to-green-500',
+                    beach: 'from-cyan-400 to-blue-500',
+                    culture: 'from-orange-400 to-red-500',
+                    food: 'from-pink-400 to-purple-500'
+                };
+
+                return `
+                    <div class="destination-card scroll-reveal bg-white dark:bg-gray-800 rounded-2xl shadow-lg overflow-hidden">
+                        <div class="h-56 bg-gradient-to-br ${colorMap[dest.image]} flex items-center justify-center">
+                            <i class="fas ${iconMap[dest.image]} text-white text-7xl opacity-50"></i>
+                        </div>
+                        <div class="p-6">
+                            <div class="flex items-center justify-between mb-3">
+                                <h3 class="text-xl font-bold text-gray-800 dark:text-white">${dest.name}</h3>
+                                <div class="flex items-center">
+                                    <i class="fas fa-star text-yellow-500 mr-1"></i>
+                                    <span class="text-gray-700 dark:text-gray-300 font-semibold">${dest.rating}</span>
+                                </div>
+                            </div>
+                            <p class="text-gray-600 dark:text-gray-400 mb-4">Destinasi wisata ${dest.category} terbaik di Subang</p>
+                            <div class="flex space-x-2">
+                                <button class="flex-1 bg-blue-600 text-white py-2 rounded-lg hover:bg-blue-700 transition text-sm font-semibold">
+                                    <i class="fas fa-info-circle mr-1"></i> Detail
+                                </button>
+                                <button class="bg-gray-200 dark:bg-gray-700 text-gray-700 dark:text-gray-300 px-4 py-2 rounded-lg hover:bg-gray-300 dark:hover:bg-gray-600 transition">
+                                    <i class="fas fa-share-alt"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            observeElements();
+        }
+
+        function renderTestimonials() {
+            const track = document.getElementById('testimonialTrack');
+            track.innerHTML = sampleTestimonials.map((testimonial, index) => {
+                const stars = Array(5).fill(0).map((_, i) => 
+                    i < testimonial.rating ? '<i class="fas fa-star text-yellow-400"></i>' : '<i class="far fa-star text-gray-300"></i>'
+                ).join('');
+
+                return `
+                    <div class="carousel-item px-8">
+                        <div class="bg-gray-50 dark:bg-gray-700 rounded-2xl p-8 text-center">
+                            <div class="w-20 h-20 bg-gradient-to-br from-blue-400 to-purple-500 rounded-full mx-auto mb-4 flex items-center justify-center">
+                                <i class="fas fa-user text-white text-3xl"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-gray-800 dark:text-white mb-2">${testimonial.name}</h3>
+                            <div class="star-rating mb-4">${stars}</div>
+                            <p class="text-gray-600 dark:text-gray-400 mb-4 italic">"${testimonial.message}"</p>
+                            <p class="text-sm text-gray-500 dark:text-gray-500">${testimonial.destination}</p>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            updateTestimonialPosition();
+        }
+
+        function updateTestimonialPosition() {
+            const track = document.getElementById('testimonialTrack');
+            track.style.transform = `translateX(-${currentTestimonialIndex * 100}%)`;
+        }
+
+        document.getElementById('prevTestimonial').addEventListener('click', () => {
+            currentTestimonialIndex = (currentTestimonialIndex - 1 + sampleTestimonials.length) % sampleTestimonials.length;
+            updateTestimonialPosition();
+        });
+
+        document.getElementById('nextTestimonial').addEventListener('click', () => {
+            currentTestimonialIndex = (currentTestimonialIndex + 1) % sampleTestimonials.length;
+            updateTestimonialPosition();
+        });
+
+        setInterval(() => {
+            currentTestimonialIndex = (currentTestimonialIndex + 1) % sampleTestimonials.length;
+            updateTestimonialPosition();
+        }, 5000);
+
+        document.getElementById('darkModeToggle').addEventListener('click', () => {
+            document.documentElement.classList.toggle('dark');
+            const icon = document.querySelector('#darkModeToggle i');
+            icon.classList.toggle('fa-moon');
+            icon.classList.toggle('fa-sun');
+        });
+
+        document.getElementById('searchToggle').addEventListener('click', () => {
+            const searchBar = document.getElementById('searchBar');
+            searchBar.classList.toggle('hidden');
+            if (!searchBar.classList.contains('hidden')) {
+                document.getElementById('searchInput').focus();
+            }
+        });
+
+        document.getElementById('sidebarToggle').addEventListener('click', () => {
+            document.querySelector('.sidebar').classList.add('active');
+            document.getElementById('overlay').classList.add('active');
+        });
+
+        document.getElementById('closeSidebar').addEventListener('click', () => {
+            document.querySelector('.sidebar').classList.remove('active');
+            document.getElementById('overlay').classList.remove('active');
+        });
+
+        document.getElementById('overlay').addEventListener('click', () => {
+            document.querySelector('.sidebar').classList.remove('active');
+            document.getElementById('overlay').classList.remove('active');
+        });
+
+        document.querySelectorAll('.sidebar-link, .nav-link').forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                const href = link.getAttribute('href');
+                if (href.startsWith('#')) {
+                    document.querySelector(href).scrollIntoView({ behavior: 'smooth' });
+                    document.querySelector('.sidebar').classList.remove('active');
+                    document.getElementById('overlay').classList.remove('active');
+                }
+            });
+        });
+
+        document.getElementById('watchVideoBtn').addEventListener('click', () => {
+            document.getElementById('videoPopup').classList.add('active');
+        });
+
+        document.getElementById('closeVideo').addEventListener('click', () => {
+            document.getElementById('videoPopup').classList.remove('active');
+        });
+
+        document.getElementById('videoPopup').addEventListener('click', (e) => {
+            if (e.target.id === 'videoPopup') {
+                document.getElementById('videoPopup').classList.remove('active');
+            }
+        });
+
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.filter-btn').forEach(b => {
+                    b.classList.remove('active', 'bg-blue-600', 'text-white');
+                    b.classList.add('bg-gray-200', 'dark:bg-gray-700', 'text-gray-700', 'dark:text-gray-300');
+                });
+                btn.classList.add('active', 'bg-blue-600', 'text-white');
+                btn.classList.remove('bg-gray-200', 'dark:bg-gray-700', 'text-gray-700', 'dark:text-gray-300');
+                
+                currentFilter = btn.dataset.filter;
+                renderDestinations();
+            });
+        });
+
+        document.getElementById('chatbotToggle').addEventListener('click', () => {
+            document.getElementById('chatbotWindow').classList.add('active');
+        });
+
+        document.getElementById('closeChatbot').addEventListener('click', () => {
+            document.getElementById('chatbotWindow').classList.remove('active');
+        });
+
+        document.getElementById('sendChat').addEventListener('click', sendMessage);
+        document.getElementById('chatInput').addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') sendMessage();
+        });
+
+        document.querySelectorAll('.quick-reply').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const message = btn.textContent;
+                document.getElementById('chatInput').value = message;
+                sendMessage();
+            });
+        });
+
+        function sendMessage() {
+            const input = document.getElementById('chatInput');
+            const message = input.value.trim();
+            
+            if (message) {
+                const chatMessages = document.getElementById('chatMessages');
+                
+                chatMessages.innerHTML += `
+                    <div class="mb-4 text-right">
+                        <div class="bg-blue-600 text-white rounded-lg p-3 inline-block shadow">
+                            <p class="text-sm">${message}</p>
+                        </div>
+                    </div>
+                `;
+
+                setTimeout(() => {
+                    chatMessages.innerHTML += `
+                        <div class="mb-4">
+                            <div class="bg-white dark:bg-gray-800 rounded-lg p-3 inline-block shadow">
+                                <p class="text-gray-700 dark:text-gray-300 text-sm">Terima kasih atas pertanyaan Anda! Tim kami akan segera membantu Anda. 😊</p>
+                            </div>
+                        </div>
+                    `;
+                    chatMessages.scrollTop = chatMessages.scrollHeight;
+                }, 1000);
+
+                input.value = '';
+                chatMessages.scrollTop = chatMessages.scrollHeight;
+            }
+        }
+
+        document.querySelectorAll('.star-btn').forEach((btn, index) => {
+            btn.addEventListener('click', (e) => {
+                e.preventDefault();
+                selectedRating = parseInt(btn.dataset.rating);
+                document.getElementById('ratingValue').value = selectedRating;
+                
+                document.querySelectorAll('.star-btn').forEach((star, i) => {
+                    if (i < selectedRating) {
+                        star.classList.remove('text-gray-300');
+                        star.classList.add('text-yellow-400');
+                    } else {
+                        star.classList.remove('text-yellow-400');
+                        star.classList.add('text-gray-300');
+                    }
+                });
+            });
+        });
+
+        document.getElementById('contactForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            if (recordCount >= 999) {
+                showToast('Batas maksimum 999 data telah tercapai. Silakan hubungi administrator.', true);
+                return;
+            }
+
+            const submitBtn = document.getElementById('contactSubmitBtn');
+            const originalText = submitBtn.innerHTML;
+            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i> Mengirim...';
+            submitBtn.disabled = true;
+
+            const formData = {
+                type: 'contact',
+                name: document.getElementById('contactName').value,
+                email: document.getElementById('contactEmail').value,
+                phone: document.getElementById('contactPhone').value,
+                message: document.getElementById('contactMessage').value,
+                createdAt: new Date().toISOString()
+            };
+
+            if (window.dataSdk) {
+                const result = await window.dataSdk.create(formData);
+                
+                submitBtn.innerHTML = originalText;
+                submitBtn.disabled = false;
+
+                if (result.isOk) {
+                    showToast('Pesan Anda berhasil dikirim! Kami akan segera menghubungi Anda.');
+                    e.target.reset();
+                } else {
+                    showToast('Terjadi kesalahan saat mengirim pesan. Silakan coba lagi.', true);
+                }
+            }
+        });
+
+        document.getElementById('bookingForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            if (recordCount >= 999) {
+                showToast('Batas maksimum 999 reservasi telah tercapai. Silakan hubungi kami langsung.', true);
+                return;
+            }
+
+            const submitBtn = document.getElementById('bookingSubmitBtn');
+            const originalText = submitBtn.innerHTML;
+            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i> Memproses...';
+            submitBtn.disabled = true;
+
+            const formData = {
+                type: 'booking',
+                name: document.getElementById('bookingName').value,
+                email: document.getElementById('bookingEmail').value,
+                phone: document.getElementById('bookingPhone').value,
+                destination: document.getElementById('bookingDestination').value,
+                date: document.getElementById('bookingDate').value,
+                visitors: parseInt(document.getElementById('bookingVisitors').value),
+                message: document.getElementById('bookingMessage').value,
+                createdAt: new Date().toISOString()
+            };
+
+            if (window.dataSdk) {
+                const result = await window.dataSdk.create(formData);
+                
+                submitBtn.innerHTML = originalText;
+                submitBtn.disabled = false;
+
+                if (result.isOk) {
+                    showToast('Reservasi Anda berhasil dikirim! Kami akan mengonfirmasi segera.');
+                    e.target.reset();
+                } else {
+                    showToast('Terjadi kesalahan saat membuat reservasi. Silakan coba lagi.', true);
+                }
+            }
+        });
+
+        document.getElementById('ratingForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            if (recordCount >= 999) {
+                showToast('Batas maksimum 999 ulasan telah tercapai. Terima kasih atas antusiasme Anda!', true);
+                return;
+            }
+
+            if (selectedRating === 0) {
+                showToast('Silakan pilih rating bintang terlebih dahulu.', true);
+                return;
+            }
+
+            const submitBtn = document.getElementById('ratingSubmitBtn');
+            const originalText = submitBtn.innerHTML;
+            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i> Mengirim...';
+            submitBtn.disabled = true;
+
+            const formData = {
+                type: 'rating',
+                name: document.getElementById('ratingName').value,
+                email: document.getElementById('ratingEmail').value,
+                destination: document.getElementById('ratingDestination').value,
+                rating: selectedRating,
+                message: document.getElementById('ratingMessage').value,
+                createdAt: new Date().toISOString()
+            };
+
+            if (window.dataSdk) {
+                const result = await window.dataSdk.create(formData);
+                
+                submitBtn.innerHTML = originalText;
+                submitBtn.disabled = false;
+
+                if (result.isOk) {
+                    showToast('Terima kasih atas penilaian Anda! Feedback Anda sangat berharga bagi kami.');
+                    e.target.reset();
+                    selectedRating = 0;
+                    document.querySelectorAll('.star-btn').forEach(star => {
+                        star.classList.remove('text-yellow-400');
+                        star.classList.add('text-gray-300');
+                    });
+                } else {
+                    showToast('Terjadi kesalahan saat mengirim penilaian. Silakan coba lagi.', true);
+                }
+            }
+        });
+
+        document.getElementById('languageSwitcher').addEventListener('change', (e) => {
+            currentLanguage = e.target.value;
+            updateLanguage();
+        });
+
+        function updateLanguage() {
+            const t = translations[currentLanguage];
+            
+            document.querySelectorAll('.nav-link, .sidebar-link').forEach((link, index) => {
+                const keys = ['home', 'destinations', 'gallery', 'events', 'blog', 'contact'];
+                if (keys[index]) {
+                    link.textContent = t[keys[index]];
+                }
+            });
+        }
+
+        function observeElements() {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            document.querySelectorAll('.scroll-reveal').forEach(el => {
+                observer.observe(el);
+            });
+        }
+
+        function animateCounters() {
+            const counters = document.querySelectorAll('.counter-number');
+            
+            counters.forEach(counter => {
+                const target = parseFloat(counter.dataset.target);
+                const duration = 2000;
+                const increment = target / (duration / 16);
+                let current = 0;
+
+                const updateCounter = () => {
+                    current += increment;
+                    if (current < target) {
+                        counter.textContent = Math.floor(current);
+                        requestAnimationFrame(updateCounter);
+                    } else {
+                        counter.textContent = target;
+                    }
+                };
+
+                const observer = new IntersectionObserver((entries) => {
+                    if (entries[0].isIntersecting) {
+                        updateCounter();
+                        observer.disconnect();
+                    }
+                }, { threshold: 0.5 });
+
+                observer.observe(counter.parentElement);
+            });
+        }
+
+        renderDestinations();
+        renderTestimonials();
+        observeElements();
+        animateCounters();
+    </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9a10386eb7364ac8',t:'MTc2MzU2MDY4Ni4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
